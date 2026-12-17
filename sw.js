@@ -1,6 +1,6 @@
 // Mode hors ligne (la page reste consultable sans réseau) et notifications « Robin a ajouté… ».
-const CACHE = 'courses-v17';
-const ASSETS = ['assets/style.css?v=17', 'assets/app.js?v=17', 'assets/icon.svg', 'manifest.json'];
+const CACHE = 'courses-v18';
+const ASSETS = ['assets/style.css?v=17', 'assets/app.js?v=17', 'assets/icon.svg', 'assets/icon-192.png?v=2', 'manifest.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
@@ -50,7 +50,7 @@ self.addEventListener('push', (e) => {
       body: n.body,
       tag: 'courses', // une seule notification à la fois, remplacée par la plus récente
       renotify: true,
-      icon: new URL('assets/icon.svg', self.registration.scope).href,
+      icon: new URL('assets/icon-192.png?v=2', self.registration.scope).href,
       badge: new URL('assets/icon.svg', self.registration.scope).href,
       data: { url: self.registration.scope },
     });

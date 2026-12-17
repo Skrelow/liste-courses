@@ -1,10 +1,10 @@
 #!/bin/sh
 # Mise à jour automatique du site depuis GitHub (lancé toutes les 5 min par une tâche cron cPanel) :
-#   /bin/sh /home/paro5944/repositories/liste-courses/deploy.sh
+#   /bin/sh $HOME/repositories/liste-courses/deploy.sh
 # Ne fait rien si GitHub n'a pas de nouveau commit. « deploy.sh --copy » copie seulement les fichiers
 # (utilisé aussi par .cpanel.yml). config.php et data/ ne sont pas dans le dépôt : jamais écrasés.
-REPO=/home/paro5944/repositories/liste-courses
-DEPLOYPATH=/home/paro5944/courses.robinpastorel.com/
+REPO="$HOME"/repositories/liste-courses
+DEPLOYPATH="$HOME"/courses.robinpastorel.com/
 cd "$REPO" || exit 1
 
 if [ "$1" != "--copy" ]; then

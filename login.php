@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?><!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion · Courses</title><link rel="stylesheet" href="assets/style.css?v=17"><link rel="manifest" href="manifest.json"></head>
+<title>Connexion · Courses</title><link rel="stylesheet" href="assets/style.css?v=17"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"></head>
 <body><main class="login">
 <h1>🛒 Courses</h1>
 <?php if ($err): ?><p class="err"><?= h($err) ?></p><?php endif; ?>

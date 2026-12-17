@@ -10,8 +10,8 @@ $others = array_column(q('SELECT name FROM users WHERE household_id = ? AND id <
 <meta name="theme-color" content="#2f7d4f">
 <title>Courses</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon.svg">
-<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="icon" type="image/png" href="assets/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="assets/style.css?v=17">
 </head><body>
 <header><h1>🛒 Courses</h1><span><button id="bell" class="bell" hidden title="Notifications" aria-label="Notifications">🔕</button><a href="acces.php" title="Mon compte et accès">👤 <?= h($user) ?></a> · <a href="logout.php">Quitter</a></span></header>

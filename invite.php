@@ -45,7 +45,7 @@ if ($inv && $_SERVER['REQUEST_METHOD'] === 'POST') {
 ?><!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<title>Invitation · Courses</title><link rel="stylesheet" href="assets/style.css?v=17"><link rel="manifest" href="manifest.json"></head>
+<title>Invitation · Courses</title><link rel="stylesheet" href="assets/style.css?v=17"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"></head>
 <body><main class="login">
 <h1>🛒 Courses</h1>
 <?php if (!$inv): ?>

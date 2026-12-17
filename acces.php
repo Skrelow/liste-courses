@@ -108,7 +108,7 @@ function form(string $do, string $label, array $fields = [], string $class = 'pl
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f7d4f"><meta name="referrer" content="no-referrer">
 <title>Accès · Courses</title>
-<link rel="icon" href="assets/icon.svg">
+<link rel="icon" type="image/png" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="assets/style.css?v=17">
 </head><body>
 <header><h1><a href="index.php" class="back" aria-label="Retour à la liste">‹</a> Accès</h1><span><?= h($me['name']) ?> · <a href="logout.php">Quitter</a></span></header>
