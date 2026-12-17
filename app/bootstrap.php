@@ -16,10 +16,39 @@ function cfg(string $key, $default = null)
 date_default_timezone_set((string) cfg('timezone', 'Europe/Paris'));
 mb_internal_encoding('UTF-8');
 
-session_name('courses');
-session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 90, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
-ini_set('session.gc_maxlifetime', (string) (60 * 60 * 24 * 90));
-session_start();
+// Rester connecté : les sessions vont dans un dossier à nous seuls (hors du site), sinon le serveur partagé
+// les efface au bout de ~24 min sans activité, quel que soit le réglage ci-dessous. 90 jours après la dernière visite.
+function session_dir(): ?string
+{
+    foreach ([dirname(APP_ROOT) . '/courses_private/sessions', APP_ROOT . '/data/sessions'] as $dir) {
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0700, true);
+        }
+        if (is_dir($dir) && is_writable($dir)) {
+            if (str_starts_with($dir, APP_ROOT) && !is_file(dirname($dir) . '/.htaccess')) {
+                @file_put_contents(dirname($dir) . '/.htaccess', "Require all denied\n");
+            }
+            return $dir;
+        }
+    }
+    return null;
+}
+if (PHP_SAPI !== 'cli') {
+    $sessionLife = 60 * 60 * 24 * 90;
+    if ($dir = session_dir()) {
+        session_save_path($dir);
+    }
+    ini_set('session.gc_maxlifetime', (string) $sessionLife);
+    session_name('courses');
+    $cookie = ['lifetime' => $sessionLife, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'httponly' => true, 'samesite' => 'Lax'];
+    session_set_cookie_params($cookie);
+    session_start();
+    // À chaque visite, les 90 jours repartent de zéro.
+    if (!empty($_SESSION['uid']) || !empty($_SESSION['user'])) {
+        unset($cookie['lifetime']);
+        setcookie(session_name(), session_id(), $cookie + ['expires' => time() + $sessionLife]);
+    }
+}
 
 function h(?string $s): string
 {
